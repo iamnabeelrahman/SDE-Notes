@@ -1,6 +1,12 @@
-# JavaScript Fundamentals: Variables, Data Types, Types & Coercion
+# JavaScript Interview Notes
 
 > Quick revision notes for JavaScript interviews and everyday development.
+
+> **Purpose:** Practical notes I use for learning and interview revision. The examples are based on things you'd actually run into: APIs, dashboards, login/auth flows, shopping carts, and working with data instead of the usual foo/bar toy stuff.
+
+> **How to study:** Read the concept, walk through the code line by line, then shut the file and try explaining it out loud. If you get stuck, that's the part to reread.
+
+> **Study tip:** Don't waste time memorizing definitions. What actually helps is being able to read a snippet and say what it outputs and why, explain why you'd reach for one method over another, point to a real place you've used it and describing how the concept appears in a real application. That's the stuff interviewers dig into.,
 
 ## 1. Variables: `let`, `const`, `var`
 
@@ -50,23 +56,23 @@ if (true) {
   var status = "active";
 }
 
-console.log(status);  // "active"
+console.log(status); // "active"
 console.log(message); // ReferenceError: message is not defined
 ```
 
 ### Comparison
 
-| Feature | `var` | `let` | `const` |
-|---|---|---|---|
-| Reassignment | Yes | Yes | No |
-| Redeclaration in same scope | Yes | No | No |
-| Scope | Function/global | Block | Block |
-| Must have initial value | No | No | Yes |
-| Hoisted | Yes (`undefined` initially) | Yes (uninitialized) | Yes (uninitialized) |
+| Feature                     | `var`                       | `let`               | `const`             |
+| --------------------------- | --------------------------- | ------------------- | ------------------- |
+| Reassignment                | Yes                         | Yes                 | No                  |
+| Redeclaration in same scope | Yes                         | No                  | No                  |
+| Scope                       | Function/global             | Block               | Block               |
+| Must have initial value     | No                          | No                  | Yes                 |
+| Hoisted                     | Yes (`undefined` initially) | Yes (uninitialized) | Yes (uninitialized) |
 
 **Interview note — hoisting and the temporal dead zone (TDZ):**
 
-- Declarations are processed before code execution in their scope (commonly described as *hoisting*).
+- Declarations are processed before code execution in their scope (commonly described as _hoisting_).
 - A `var` declaration is initialized to `undefined`.
 - `let` and `const` are not usable before their declaration line. The period before initialization is called the **temporal dead zone** (TDZ).
 
@@ -87,23 +93,23 @@ let b = 20;
 JavaScript is **dynamically typed**: a variable can hold values of different types at different times.
 
 ```js
-let value = 10;       // number
-value = "ten";        // string
+let value = 10; // number
+value = "ten"; // string
 ```
 
 JavaScript has **7 primitive types** and **1 non-primitive category: Object**.
 
 ### Primitive types
 
-| Type | Example | What it represents |
-|---|---|---|
-| String | `"Nabeel"` | Text |
-| Number | `42`, `19.99` | Integers and decimal numbers |
-| Boolean | `true`, `false` | Logical true/false |
-| Undefined | `undefined` | A missing/unassigned value |
-| Null | `null` | Intentional absence of a value |
-| BigInt | `12345678901234567890n` | Very large integers |
-| Symbol | `Symbol("id")` | Unique identifiers |
+| Type      | Example                 | What it represents             |
+| --------- | ----------------------- | ------------------------------ |
+| String    | `"Nabeel"`              | Text                           |
+| Number    | `42`, `19.99`           | Integers and decimal numbers   |
+| Boolean   | `true`, `false`         | Logical true/false             |
+| Undefined | `undefined`             | A missing/unassigned value     |
+| Null      | `null`                  | Intentional absence of a value |
+| BigInt    | `12345678901234567890n` | Very large integers            |
+| Symbol    | `Symbol("id")`          | Unique identifiers             |
 
 #### String
 
@@ -187,25 +193,26 @@ const users = [
 ];
 
 console.log(users[0].name); // "Nabeel"
-console.log(users.length);  // 2
+console.log(users.length); // 2
 ```
 
 ### Checking types with `typeof`
 
 ```js
-typeof "hello";     // "string"
-typeof 42;          // "number"
-typeof true;        // "boolean"
-typeof undefined;   // "undefined"
-typeof 10n;         // "bigint"
-typeof Symbol();    // "symbol"
-typeof {};          // "object"
-typeof [];          // "object"
-typeof null;        // "object"  <-- historical JavaScript quirk
-typeof (() => {});  // "function"
+typeof "hello"; // "string"
+typeof 42; // "number"
+typeof true; // "boolean"
+typeof undefined; // "undefined"
+typeof 10n; // "bigint"
+typeof Symbol(); // "symbol"
+typeof {}; // "object"
+typeof []; // "object"
+typeof null; // "object"  <-- historical JavaScript quirk
+typeof (() => {}); // "function"
 ```
 
 Important:
+
 - `typeof null` returns `"object"` for historical reasons. `null` is a primitive.
 - Arrays also return `"object"`. Use `Array.isArray(value)` to check for an array.
 - Functions are callable objects; `typeof` reports `"function"`.
@@ -272,7 +279,7 @@ const copy = { ...original };
 copy.name = "Ahmed";
 copy.address.city = "Bengaluru";
 
-console.log(original.name);         // "Nabeel"
+console.log(original.name); // "Nabeel"
 console.log(original.address.city); // "Bengaluru"
 ```
 
@@ -324,8 +331,8 @@ JavaScript performs some conversions automatically (implicit coercion). Develope
 If either operand is a string, `+` commonly performs string concatenation.
 
 ```js
-console.log("5" + 10);       // "510"
-console.log("Price: " + 5);  // "Price: 5"
+console.log("5" + 10); // "510"
+console.log("Price: " + 5); // "Price: 5"
 ```
 
 #### Other arithmetic operators
@@ -334,14 +341,14 @@ Subtraction, multiplication and division generally convert numeric strings to nu
 
 ```js
 console.log("100" - 50); // 50
-console.log("20" * 5);   // 100
+console.log("20" * 5); // 100
 console.log("100" / 10); // 10
 ```
 
 #### Boolean to number
 
 ```js
-console.log(true + 1);  // 2 (true becomes 1)
+console.log(true + 1); // 2 (true becomes 1)
 console.log(false + 1); // 1 (false becomes 0)
 ```
 
@@ -360,11 +367,11 @@ console.log(total); // 500
 Useful conversions:
 
 ```js
-Number("42");       // 42
-String(42);         // "42"
-Boolean(1);         // true
+Number("42"); // 42
+String(42); // "42"
+Boolean(1); // true
 parseInt("42px", 10); // 42
-parseFloat("19.99");  // 19.99
+parseFloat("19.99"); // 19.99
 ```
 
 Be aware of invalid input:
@@ -387,7 +394,7 @@ Validate user/API input before using it in calculations.
 
 ```js
 5 === "5"; // false
-5 === 5;   // true
+5 === 5; // true
 ```
 
 **Practical rule:** Prefer `===` and `!==` to avoid unexpected type conversions.
@@ -400,28 +407,28 @@ JavaScript converts values to booleans when they are used in conditions.
 
 ### The 8 falsy values
 
-| Value | Type |
-|---|---|
-| `false` | Boolean |
-| `0` | Number |
-| `-0` | Number |
-| `0n` | BigInt |
-| `""` | String |
-| `null` | Null |
+| Value       | Type      |
+| ----------- | --------- |
+| `false`     | Boolean   |
+| `0`         | Number    |
+| `-0`        | Number    |
+| `0n`        | BigInt    |
+| `""`        | String    |
+| `null`      | Null      |
 | `undefined` | Undefined |
-| `NaN` | Number |
+| `NaN`       | Number    |
 
 Everything else is **truthy**, including empty arrays and empty objects.
 
 ```js
-Boolean(false);     // false
-Boolean("false");   // true
-Boolean(0);         // false
-Boolean("0");       // true
-Boolean("");        // false
-Boolean(" ");       // true (contains a space)
-Boolean([]);        // true
-Boolean({});        // true
+Boolean(false); // false
+Boolean("false"); // true
+Boolean(0); // false
+Boolean("0"); // true
+Boolean(""); // false
+Boolean(" "); // true (contains a space)
+Boolean([]); // true
+Boolean({}); // true
 ```
 
 **Important:** `"false"` is a non-empty string, not the boolean value `false`. `"0"` is a non-empty string, not the number `0`.
@@ -476,22 +483,22 @@ if (users.length > 0) {
 
 ## Quick Interview Revision
 
-| Question | Short answer |
-|---|---|
-| `let` vs `const`? | `let` allows reassignment; `const` does not. |
-| Why avoid `var`? | It is function-scoped and can cause unexpected scope-related bugs. |
-| What is dynamic typing? | A variable can hold values of different types over time. |
-| How many primitive types? | Seven. |
-| Is an array primitive? | No. An array is an object. |
-| Is `null` a primitive? | Yes, despite `typeof null` returning `"object"`. |
-| `undefined` vs `null`? | Unassigned/missing value vs intentional absence. |
-| What is a reference type? | An object-like value accessed through a reference. |
-| What is shallow copying? | Copying the top-level object while nested objects may remain shared. |
-| What is type coercion? | Conversion from one type to another, automatic or explicit. |
-| `==` vs `===`? | Loose equality may coerce types; strict equality does not. |
-| Is `"false"` truthy? | Yes. It is a non-empty string. |
-| Is `[]` truthy? | Yes, even when empty. |
-| How do you check an array? | `Array.isArray(value)`. |
+| Question                   | Short answer                                                         |
+| -------------------------- | -------------------------------------------------------------------- |
+| `let` vs `const`?          | `let` allows reassignment; `const` does not.                         |
+| Why avoid `var`?           | It is function-scoped and can cause unexpected scope-related bugs.   |
+| What is dynamic typing?    | A variable can hold values of different types over time.             |
+| How many primitive types?  | Seven.                                                               |
+| Is an array primitive?     | No. An array is an object.                                           |
+| Is `null` a primitive?     | Yes, despite `typeof null` returning `"object"`.                     |
+| `undefined` vs `null`?     | Unassigned/missing value vs intentional absence.                     |
+| What is a reference type?  | An object-like value accessed through a reference.                   |
+| What is shallow copying?   | Copying the top-level object while nested objects may remain shared. |
+| What is type coercion?     | Conversion from one type to another, automatic or explicit.          |
+| `==` vs `===`?             | Loose equality may coerce types; strict equality does not.           |
+| Is `"false"` truthy?       | Yes. It is a non-empty string.                                       |
+| Is `[]` truthy?            | Yes, even when empty.                                                |
+| How do you check an array? | `Array.isArray(value)`.                                              |
 
 ## Common Interview Output Questions
 
@@ -542,24 +549,22 @@ console.log(a.count);
 // 2
 ```
 
-
-
 ## 5. Operators
 
 Operators perform operations on values and variables.
 
 ### Arithmetic operators
 
-| Operator | Meaning | Example | Result |
-|---|---|---:|---:|
-| `+` | Addition | `10 + 5` | `15` |
-| `-` | Subtraction | `10 - 5` | `5` |
-| `*` | Multiplication | `10 * 5` | `50` |
-| `/` | Division | `10 / 5` | `2` |
-| `%` | Remainder (modulus) | `10 % 3` | `1` |
-| `**` | Exponentiation | `2 ** 3` | `8` |
-| `++` | Increment by 1 | `x++` | Adds 1 |
-| `--` | Decrement by 1 | `x--` | Subtracts 1 |
+| Operator | Meaning             |  Example |      Result |
+| -------- | ------------------- | -------: | ----------: |
+| `+`      | Addition            | `10 + 5` |        `15` |
+| `-`      | Subtraction         | `10 - 5` |         `5` |
+| `*`      | Multiplication      | `10 * 5` |        `50` |
+| `/`      | Division            | `10 / 5` |         `2` |
+| `%`      | Remainder (modulus) | `10 % 3` |         `1` |
+| `**`     | Exponentiation      | `2 ** 3` |         `8` |
+| `++`     | Increment by 1      |    `x++` |      Adds 1 |
+| `--`     | Decrement by 1      |    `x--` | Subtracts 1 |
 
 ```js
 const productPrice = 1500;
@@ -584,7 +589,7 @@ console.log(11 % 2); // 1 (odd)
 ```js
 let a = 5;
 console.log(a++); // 5: return first, then increment
-console.log(a);   // 6
+console.log(a); // 6
 
 let b = 5;
 console.log(++b); // 6: increment first, then return
@@ -592,14 +597,14 @@ console.log(++b); // 6: increment first, then return
 
 ### Assignment operators
 
-| Operator | Meaning |
-|---|---|
-| `=` | Assign |
-| `+=` | Add and assign |
-| `-=` | Subtract and assign |
-| `*=` | Multiply and assign |
-| `/=` | Divide and assign |
-| `%=` | Remainder and assign |
+| Operator | Meaning              |
+| -------- | -------------------- |
+| `=`      | Assign               |
+| `+=`     | Add and assign       |
+| `-=`     | Subtract and assign  |
+| `*=`     | Multiply and assign  |
+| `/=`     | Divide and assign    |
+| `%=`     | Remainder and assign |
 
 ```js
 let walletBalance = 5000;
@@ -612,23 +617,23 @@ walletBalance -= 2000; // 4000
 
 Comparison operators return a Boolean (`true` or `false`).
 
-| Operator | Meaning |
-|---|---|
-| `==` | Loose equality (may coerce types) |
-| `===` | Strict equality (no type coercion) |
-| `!=` | Loose inequality |
-| `!==` | Strict inequality |
-| `>` | Greater than |
-| `<` | Less than |
-| `>=` | Greater than or equal |
-| `<=` | Less than or equal |
+| Operator | Meaning                            |
+| -------- | ---------------------------------- |
+| `==`     | Loose equality (may coerce types)  |
+| `===`    | Strict equality (no type coercion) |
+| `!=`     | Loose inequality                   |
+| `!==`    | Strict inequality                  |
+| `>`      | Greater than                       |
+| `<`      | Less than                          |
+| `>=`     | Greater than or equal              |
+| `<=`     | Less than or equal                 |
 
 ```js
 const orderAmount = 2500;
 
 console.log(orderAmount >= 2000); // true
-console.log(5 == "5");            // true
-console.log(5 === "5");           // false
+console.log(5 == "5"); // true
+console.log(5 === "5"); // false
 ```
 
 **Prefer `===` and `!==`** to avoid unexpected type coercion.
@@ -637,11 +642,11 @@ console.log(5 === "5");           // false
 
 Logical operators combine conditions or reverse a condition.
 
-| Operator | Meaning | Result |
-|---|---|---|
-| `&&` | AND | Both conditions must be truthy |
-| `||` | OR | At least one condition must be truthy |
-| `!` | NOT | Reverses truthiness |
+| Operator | Meaning | Result                         |
+| -------- | ------- | ------------------------------ | --- | ------------------------------------- |
+| `&&`     | AND     | Both conditions must be truthy |
+| `        |         | `                              | OR  | At least one condition must be truthy |
+| `!`      | NOT     | Reverses truthiness            |
 
 ```js
 const isActive = true;
@@ -702,6 +707,7 @@ console.log(discount ?? 10); // 0
 ```
 
 Difference:
+
 - `||` falls back for any falsy value (`0`, `false`, `""`, `null`, `undefined`, etc.).
 - `??` falls back only for `null` or `undefined`.
 
@@ -847,6 +853,7 @@ for (let i = 0; i < 5; i++) {
 ```
 
 Parts:
+
 1. Initialization: `let i = 0`
 2. Condition: `i < 5`
 3. Update: `i++`
@@ -978,13 +985,13 @@ for (const user of users) {
 
 ### Loop comparison
 
-| Loop | Common use |
-|---|---|
-| `for` | Counter-controlled iteration |
-| `while` | Repeat while a condition is true |
-| `do...while` | Run at least once |
-| `for...of` | Values from iterables |
-| `for...in` | Enumerable object keys |
+| Loop         | Common use                       |
+| ------------ | -------------------------------- |
+| `for`        | Counter-controlled iteration     |
+| `while`      | Repeat while a condition is true |
+| `do...while` | Run at least once                |
+| `for...of`   | Values from iterables            |
+| `for...in`   | Enumerable object keys           |
 
 ---
 
@@ -1138,13 +1145,13 @@ When the function body is a single expression, omit braces and `return`.
 
 ```js
 const add = (a, b) => a + b;
-const square = number => number * number;
+const square = (number) => number * number;
 ```
 
 ### One parameter and no parameters
 
 ```js
-const greet = name => `Welcome ${name}`;
+const greet = (name) => `Welcome ${name}`;
 
 const getMessage = () => "Welcome to the platform";
 ```
@@ -1185,20 +1192,18 @@ const products = [
   { name: "Keyboard", price: 2000 },
 ];
 
-const expensiveProducts = products.filter(
-  product => product.price > 10000
-);
+const expensiveProducts = products.filter((product) => product.price > 10000);
 ```
 
 ### Normal function vs. arrow function
 
-| Feature | Normal function | Arrow function |
-|---|---|---|
-| Syntax | `function () {}` | `() => {}` |
-| Own `this` | Determined by how it is called | No own `this`; inherits it lexically |
-| Own `arguments` | Yes (for ordinary functions) | No |
-| Can be called with `new` | If constructible | No |
-| Hoisting | Function declarations are hoisted | Depends on how the arrow function is declared |
+| Feature                  | Normal function                   | Arrow function                                |
+| ------------------------ | --------------------------------- | --------------------------------------------- |
+| Syntax                   | `function () {}`                  | `() => {}`                                    |
+| Own `this`               | Determined by how it is called    | No own `this`; inherits it lexically          |
+| Own `arguments`          | Yes (for ordinary functions)      | No                                            |
+| Can be called with `new` | If constructible                  | No                                            |
+| Hoisting                 | Function declarations are hoisted | Depends on how the arrow function is declared |
 
 **Understanding `this`:**
 
@@ -1218,10 +1223,11 @@ const user = {
 };
 
 user.normalMethod(); // "Nabeel"
-user.arrowMethod();  // Not "Nabeel"; uses surrounding this
+user.arrowMethod(); // Not "Nabeel"; uses surrounding this
 ```
 
 Practical rule:
+
 - Use arrow functions for callbacks and places where lexical `this` is useful.
 - Use normal methods when you need `this` to refer to the calling object.
 
@@ -1359,6 +1365,7 @@ Why does it work?
 5. Each call updates the same retained variable.
 
 Closures are useful for:
+
 - Data privacy and encapsulation.
 - Function factories.
 - Callbacks and event handlers.
@@ -1369,25 +1376,25 @@ Closures are useful for:
 
 ## Quick Interview Revision
 
-| Question | Short answer |
-|---|---|
-| What is an operator? | A symbol that performs an operation on values. |
-| What does `%` do? | Returns the remainder after division. |
-| `++x` vs. `x++`? | Prefix increments before returning; postfix returns before incrementing. |
-| `&&` vs. `||`? | AND requires both sides to be truthy; OR needs at least one. |
-| `||` vs. `??`? | `||` falls back for any falsy value; `??` only for `null` or `undefined`. |
-| What is a ternary operator? | A short conditional expression: `condition ? a : b`. |
-| `if...else` vs. `switch`? | `if...else` handles conditions/ranges; `switch` compares one expression with cases. |
-| `break` vs. `continue`? | `break` exits the loop; `continue` skips the current iteration. |
-| `for...of` vs. `for...in`? | `for...of` iterates values; `for...in` iterates enumerable keys. |
-| What is a function? | A reusable block of code that can take inputs and return a result. |
-| Parameter vs. argument? | Parameter is in the definition; argument is passed at the call. |
-| `return` vs. `console.log()`? | `return` gives a value to the caller; `console.log()` displays it. |
-| What is a callback? | A function passed to another function to be called by it. |
-| What is an arrow function? | A shorter function syntax with lexical `this`. |
-| What is scope? | Where a variable can be accessed. |
-| What is lexical scope? | Access is determined by where code is written/defined. |
-| What is a closure? | A function retaining access to its outer lexical variables. |
+| Question                      | Short answer                                                                        |
+| ----------------------------- | ----------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------ | --- | ---------------------------------------------------------------- |
+| What is an operator?          | A symbol that performs an operation on values.                                      |
+| What does `%` do?             | Returns the remainder after division.                                               |
+| `++x` vs. `x++`?              | Prefix increments before returning; postfix returns before incrementing.            |
+| `&&` vs. `                    |                                                                                     | `?        | AND requires both sides to be truthy; OR needs at least one. |
+| `                             |                                                                                     | `vs.`??`? | `                                                            |     | `falls back for any falsy value;`??`only for`null`or`undefined`. |
+| What is a ternary operator?   | A short conditional expression: `condition ? a : b`.                                |
+| `if...else` vs. `switch`?     | `if...else` handles conditions/ranges; `switch` compares one expression with cases. |
+| `break` vs. `continue`?       | `break` exits the loop; `continue` skips the current iteration.                     |
+| `for...of` vs. `for...in`?    | `for...of` iterates values; `for...in` iterates enumerable keys.                    |
+| What is a function?           | A reusable block of code that can take inputs and return a result.                  |
+| Parameter vs. argument?       | Parameter is in the definition; argument is passed at the call.                     |
+| `return` vs. `console.log()`? | `return` gives a value to the caller; `console.log()` displays it.                  |
+| What is a callback?           | A function passed to another function to be called by it.                           |
+| What is an arrow function?    | A shorter function syntax with lexical `this`.                                      |
+| What is scope?                | Where a variable can be accessed.                                                   |
+| What is lexical scope?        | Access is determined by where code is written/defined.                              |
+| What is a closure?            | A function retaining access to its outer lexical variables.                         |
 
 ## Common Interview Output Questions
 
@@ -1439,7 +1446,7 @@ console.log(add(4, 6));
 // 10
 
 // 9. Arrow function
-const double = n => n * 2;
+const double = (n) => n * 2;
 console.log(double(5));
 // 10
 
@@ -1452,18 +1459,6 @@ const counter = createCounter();
 console.log(counter(), counter());
 // 1 2
 ```
-
-
-# JavaScript Interview Notes
-
-> **Purpose:** Practical notes for learning and interview revision.
-> Examples use realistic application scenarios such as APIs, dashboards,
-> authentication, carts, and data processing.
->
-> **How to study:** Understand the concept, trace the example, then try
-> explaining the key points aloud without reading.
-
-------------------------------------------------------------------------
 
 ## 11. Lexical Environment
 
@@ -1478,14 +1473,14 @@ function declarations. - **Outer Environment Reference:** points to the
 surrounding lexical environment.
 
 JavaScript determines the scope of a variable from **where the code is
-written**, not from where a function is called. This is called *lexical
-scoping*.
+written**, not from where a function is called. This is called _lexical
+scoping_.
 
 ### Example: A function using configuration from its outer scope
 
-``` js
+```js
 const appConfig = {
-  currency: "INR"
+  currency: "INR",
 };
 
 function formatPrice(amount) {
@@ -1500,12 +1495,10 @@ lexical environment.
 
 ### Scope chain
 
-When JavaScript needs a variable: 1. It checks the current environment.
-2. If it is not there, it checks the outer environment. 3. It continues
-outward until it finds the variable or reaches the global environment.
-4. If it cannot find the variable, it throws a `ReferenceError`.
+When JavaScript needs a variable: 1. It checks the current environment. 2. If it is not there, it checks the outer environment. 3. It continues
+outward until it finds the variable or reaches the global environment. 4. If it cannot find the variable, it throws a `ReferenceError`.
 
-``` js
+```js
 const company = "Acme";
 
 function createReport() {
@@ -1516,7 +1509,7 @@ function createReport() {
 
     console.log(reportName); // Current scope
     console.log(department); // Outer function scope
-    console.log(company);    // Global/module scope
+    console.log(company); // Global/module scope
   }
 
   printReport();
@@ -1525,14 +1518,14 @@ function createReport() {
 
 ### Interview points
 
--   Lexical scope is based on the location where a function is defined.
--   Inner functions can access variables from their outer functions.
--   Outer functions cannot access variables declared inside inner
-    functions.
--   Closures work because functions retain access to their lexical
-    environment.
+- Lexical scope is based on the location where a function is defined.
+- Inner functions can access variables from their outer functions.
+- Outer functions cannot access variables declared inside inner
+  functions.
+- Closures work because functions retain access to their lexical
+  environment.
 
-------------------------------------------------------------------------
+---
 
 ## 12. Execution Context
 
@@ -1567,7 +1560,7 @@ relevant `this` value is determined.
 **2. Execution phase** - Code runs line by line. - Assignments happen. -
 Function calls create new function execution contexts.
 
-``` js
+```js
 console.log(userName); // undefined (var is initialized)
 var userName = "Nabeel";
 
@@ -1583,13 +1576,13 @@ They are closely related, but they are not interchangeable terms.
 
 ### Interview points
 
--   The global execution context is created before normal script
-    execution.
--   Every function call creates a new function execution context.
--   Contexts are pushed to and popped from the call stack.
--   `let` and `const` are not usable before initialization.
+- The global execution context is created before normal script
+  execution.
+- Every function call creates a new function execution context.
+- Contexts are pushed to and popped from the call stack.
+- `let` and `const` are not usable before initialization.
 
-------------------------------------------------------------------------
+---
 
 ## 13. Call Stack
 
@@ -1603,7 +1596,7 @@ stack. When it finishes, that context is popped off.
 
 ### Example
 
-``` js
+```js
 function getOrder() {
   validateOrder();
 }
@@ -1621,7 +1614,7 @@ getOrder();
 
 The stack changes approximately like this:
 
-``` text
+```text
 Push: getOrder()
 Push: validateOrder()
 Push: calculateTotal()
@@ -1643,7 +1636,7 @@ JavaScript work such as handling user interactions.
 A function that calls itself without a suitable stopping condition can
 keep adding stack frames.
 
-``` js
+```js
 function processItems() {
   processItems(); // No stopping condition
 }
@@ -1659,13 +1652,13 @@ breaking work into smaller tasks can help.
 
 ### Interview points
 
--   The call stack follows LIFO.
--   Function calls push frames; function returns pop them.
--   Too much recursion can cause a stack overflow.
--   A blocked call stack prevents the browser from running other
-    main-thread JavaScript tasks.
+- The call stack follows LIFO.
+- Function calls push frames; function returns pop them.
+- Too much recursion can cause a stack overflow.
+- A blocked call stack prevents the browser from running other
+  main-thread JavaScript tasks.
 
-------------------------------------------------------------------------
+---
 
 ## 14. Event Loop
 
@@ -1678,18 +1671,18 @@ for each operation to finish.
 
 A useful browser-level mental model:
 
--   **Call stack:** executes currently running JavaScript.
--   **Web APIs / browser facilities:** handle operations such as timers
-    and network activity.
--   **Task queue (often called macrotask queue):** contains tasks such
-    as timer callbacks and many user events.
--   **Microtask queue:** contains Promise reactions and
-    `queueMicrotask()` callbacks.
--   **Event loop:** coordinates when queued callbacks can run.
+- **Call stack:** executes currently running JavaScript.
+- **Web APIs / browser facilities:** handle operations such as timers
+  and network activity.
+- **Task queue (often called macrotask queue):** contains tasks such
+  as timer callbacks and many user events.
+- **Microtask queue:** contains Promise reactions and
+  `queueMicrotask()` callbacks.
+- **Event loop:** coordinates when queued callbacks can run.
 
 ### Example: Microtasks run before the next timer task
 
-``` js
+```js
 console.log("A");
 
 setTimeout(() => {
@@ -1705,7 +1698,7 @@ console.log("D");
 
 Output:
 
-``` text
+```text
 A
 D
 C
@@ -1722,9 +1715,9 @@ immediately.
 
 ### Common microtask sources
 
--   `Promise.then()`, `.catch()`, and `.finally()` callbacks.
--   `queueMicrotask()`.
--   The continuation after an `await` in an async function.
+- `Promise.then()`, `.catch()`, and `.finally()` callbacks.
+- `queueMicrotask()`.
+- The continuation after an `await` in an async function.
 
 ### Important nuance
 
@@ -1734,15 +1727,15 @@ APIs and task phases are not identical.
 
 ### Interview points
 
--   Synchronous code runs before queued callbacks.
--   Promise reactions are microtasks.
--   Microtasks are processed before the event loop moves to the next
-    task.
--   `setTimeout(fn, 0)` schedules a later task; it does not interrupt
-    current code.
--   Excessive microtasks can delay other tasks.
+- Synchronous code runs before queued callbacks.
+- Promise reactions are microtasks.
+- Microtasks are processed before the event loop moves to the next
+  task.
+- `setTimeout(fn, 0)` schedules a later task; it does not interrupt
+  current code.
+- Excessive microtasks can delay other tasks.
 
-------------------------------------------------------------------------
+---
 
 ## 15. Callback Functions
 
@@ -1756,7 +1749,7 @@ processing, and asynchronous APIs.
 
 ### Example: Handling a button click
 
-``` js
+```js
 const saveButton = document.querySelector("#save");
 
 saveButton.addEventListener("click", function handleSave() {
@@ -1769,7 +1762,7 @@ occurs.
 
 ### Example: Callback for an API-style operation
 
-``` js
+```js
 function loadUser(userId, callback) {
   // Imagine this is an asynchronous database/API operation.
   setTimeout(() => {
@@ -1795,7 +1788,7 @@ first argument is the error, and the second is the result.
 
 Nested callbacks can make control flow difficult to read and maintain.
 
-``` js
+```js
 getUser(userId, (error, user) => {
   if (error) return handleError(error);
 
@@ -1815,15 +1808,15 @@ manage.
 
 ### Interview points
 
--   A callback is a function passed as an argument.
--   A callback may be synchronous or asynchronous.
--   Event listeners commonly use callbacks.
--   Not every callback is asynchronous: `map()` and `forEach()` invoke
-    callbacks synchronously.
--   Deeply nested asynchronous callbacks can become difficult to
-    maintain.
+- A callback is a function passed as an argument.
+- A callback may be synchronous or asynchronous.
+- Event listeners commonly use callbacks.
+- Not every callback is asynchronous: `map()` and `forEach()` invoke
+  callbacks synchronously.
+- Deeply nested asynchronous callbacks can become difficult to
+  maintain.
 
-------------------------------------------------------------------------
+---
 
 ## 16. Promises
 
@@ -1843,7 +1836,7 @@ or from rejected to fulfilled.
 
 ### Example: Fetching user data
 
-``` js
+```js
 const userPromise = fetch("/api/users/42");
 
 userPromise
@@ -1867,7 +1860,7 @@ userPromise
 
 ### Creating a Promise
 
-``` js
+```js
 function checkPayment(paymentId) {
   return new Promise((resolve, reject) => {
     const paymentApproved = true;
@@ -1890,39 +1883,43 @@ rather than manually wrapping every operation in `new Promise()`.
 
 ### Promise methods
 
-  -----------------------------------------------------------------------
-  Method                              Purpose
-  ----------------------------------- -----------------------------------
-  `then()`                            Handles fulfillment and returns a
-                                      new Promise
+---
 
-  `catch()`                           Handles rejection
+Method Purpose
 
-  `finally()`                         Runs after settlement, regardless
-                                      of outcome
+---
 
-  `Promise.all()`                     Fulfills when all fulfill; rejects
-                                      when one rejects
+`then()` Handles fulfillment and returns a
+new Promise
 
-  `Promise.allSettled()`              Waits for all to settle and reports
-                                      each result
+`catch()` Handles rejection
 
-  `Promise.race()`                    Settles with the first Promise to
-                                      settle
+`finally()` Runs after settlement, regardless
+of outcome
 
-  `Promise.any()`                     Fulfills with the first fulfilled
-                                      Promise; rejects if all reject
-  -----------------------------------------------------------------------
+`Promise.all()` Fulfills when all fulfill; rejects
+when one rejects
+
+`Promise.allSettled()` Waits for all to settle and reports
+each result
+
+`Promise.race()` Settles with the first Promise to
+settle
+
+`Promise.any()` Fulfills with the first fulfilled
+Promise; rejects if all reject
+
+---
 
 ### `Promise.all()` example
 
 A dashboard needs data from multiple endpoints:
 
-``` js
+```js
 const [profile, orders, notifications] = await Promise.all([
   fetch("/api/profile").then((response) => response.json()),
   fetch("/api/orders").then((response) => response.json()),
-  fetch("/api/notifications").then((response) => response.json())
+  fetch("/api/notifications").then((response) => response.json()),
 ]);
 ```
 
@@ -1932,17 +1929,17 @@ operations.
 
 ### Important points
 
--   A Promise represents a future result, not the result itself.
--   `.then()` returns a new Promise, which enables chaining.
--   Returning a value from `.then()` passes that value to the next
-    `.then()`.
--   Throwing inside `.then()` rejects the Promise returned by that
-    `.then()`.
--   `fetch()` rejects for network-level failures, but HTTP error
-    responses such as 404 or 500 do not automatically reject. Check
-    `response.ok`.
+- A Promise represents a future result, not the result itself.
+- `.then()` returns a new Promise, which enables chaining.
+- Returning a value from `.then()` passes that value to the next
+  `.then()`.
+- Throwing inside `.then()` rejects the Promise returned by that
+  `.then()`.
+- `fetch()` rejects for network-level failures, but HTTP error
+  responses such as 404 or 500 do not automatically reject. Check
+  `response.ok`.
 
-------------------------------------------------------------------------
+---
 
 ## 17. Async/Await
 
@@ -1951,14 +1948,14 @@ operations.
 `async/await` is syntax built on Promises that makes asynchronous code
 easier to read.
 
--   An `async` function always returns a Promise.
--   `await` pauses that async function until the awaited Promise
-    settles.
--   It does **not** block the entire JavaScript thread.
+- An `async` function always returns a Promise.
+- `await` pauses that async function until the awaited Promise
+  settles.
+- It does **not** block the entire JavaScript thread.
 
 ### Example: Loading an order
 
-``` js
+```js
 async function loadOrder(orderId) {
   const response = await fetch(`/api/orders/${orderId}`);
 
@@ -1979,17 +1976,17 @@ loadOrder(101)
 
 **Sequential:** use this when the second operation depends on the first.
 
-``` js
+```js
 const user = await getUser(userId);
 const orders = await getOrders(user.id);
 ```
 
 **Concurrent:** use this when operations are independent.
 
-``` js
+```js
 const [products, categories] = await Promise.all([
   getProducts(),
-  getCategories()
+  getCategories(),
 ]);
 ```
 
@@ -1998,15 +1995,15 @@ waiting time.
 
 ### Interview points
 
--   `async` functions always return Promises.
--   `await` can be used inside async functions, and also at the top
-    level of supported JavaScript modules.
--   `await` does not block the main thread.
--   Use `Promise.all()` for independent operations that should run
-    concurrently.
--   Use `try/catch` to handle rejected awaited Promises.
+- `async` functions always return Promises.
+- `await` can be used inside async functions, and also at the top
+  level of supported JavaScript modules.
+- `await` does not block the main thread.
+- Use `Promise.all()` for independent operations that should run
+  concurrently.
+- Use `try/catch` to handle rejected awaited Promises.
 
-------------------------------------------------------------------------
+---
 
 ## 18. Error Handling
 
@@ -2018,7 +2015,7 @@ behavior.
 
 ### `try`, `catch`, and `finally`
 
-``` js
+```js
 async function getCustomer(customerId) {
   try {
     const response = await fetch(`/api/customers/${customerId}`);
@@ -2037,13 +2034,13 @@ async function getCustomer(customerId) {
 }
 ```
 
--   `try`: code that may fail.
--   `catch`: handles a thrown error or rejected awaited Promise.
--   `finally`: runs whether the operation succeeds or fails.
+- `try`: code that may fail.
+- `catch`: handles a thrown error or rejected awaited Promise.
+- `finally`: runs whether the operation succeeds or fails.
 
 ### Throwing custom errors
 
-``` js
+```js
 function createUser(email) {
   if (!email) {
     throw new Error("Email is required");
@@ -2055,7 +2052,7 @@ function createUser(email) {
 
 ### Custom error classes
 
-``` js
+```js
 class ValidationError extends Error {
   constructor(message) {
     super(message);
@@ -2075,7 +2072,7 @@ function validateQuantity(quantity) {
 `try/catch` catches synchronous errors inside its `try` block and
 rejections from Promises that are awaited inside it.
 
-``` js
+```js
 try {
   await saveOrder();
 } catch (error) {
@@ -2085,7 +2082,7 @@ try {
 
 But it does not catch a later error from an un-awaited Promise:
 
-``` js
+```js
 try {
   saveOrder(); // Promise is not awaited
 } catch (error) {
@@ -2097,15 +2094,15 @@ Use `await` or attach `.catch()` when you need to handle that rejection.
 
 ### Practical error-handling principles
 
--   Validate input before processing it.
--   Do not silently swallow errors.
--   Show users a safe, useful message; keep technical details in logs.
--   Do not expose passwords, tokens, database credentials, or sensitive
-    internal details.
--   Add context when logging so the failure can be investigated.
--   Handle errors at the layer that can make a meaningful decision.
+- Validate input before processing it.
+- Do not silently swallow errors.
+- Show users a safe, useful message; keep technical details in logs.
+- Do not expose passwords, tokens, database credentials, or sensitive
+  internal details.
+- Add context when logging so the failure can be investigated.
+- Handle errors at the layer that can make a meaningful decision.
 
-------------------------------------------------------------------------
+---
 
 ## 19. Array Methods
 
@@ -2114,38 +2111,40 @@ collections of data.
 
 Consider a product list:
 
-``` js
+```js
 const products = [
   { id: 1, name: "Keyboard", price: 2500, inStock: true },
   { id: 2, name: "Mouse", price: 800, inStock: false },
-  { id: 3, name: "Monitor", price: 12000, inStock: true }
+  { id: 3, name: "Monitor", price: 12000, inStock: true },
 ];
 ```
 
 ### Methods you should know
 
-  Method          What it does                               Returns
-  --------------- ------------------------------------------ ---------------------
-  `map()`         Transforms every item                      New array
-  `filter()`      Keeps items matching a condition           New array
-  `find()`        Finds the first matching item              Item or `undefined`
-  `findIndex()`   Finds the first matching index             Index or `-1`
-  `some()`        Checks whether at least one item matches   Boolean
-  `every()`       Checks whether all items match             Boolean
-  `reduce()`      Combines items into one result             Accumulator result
-  `forEach()`     Runs a function for every item             `undefined`
-  `includes()`    Checks whether a value exists              Boolean
-  `indexOf()`     Finds a value's index                      Index or `-1`
-  `sort()`        Sorts the array in place                   Same array
-  `slice()`       Copies a portion                           New array
-  `splice()`      Adds/removes items in place                Removed items
-  `concat()`      Combines arrays                            New array
-  `flat()`        Flattens nested arrays                     New array
-  `flatMap()`     Maps and flattens one level                New array
+Method What it does Returns
+
+---
+
+`map()` Transforms every item New array
+`filter()` Keeps items matching a condition New array
+`find()` Finds the first matching item Item or `undefined`
+`findIndex()` Finds the first matching index Index or `-1`
+`some()` Checks whether at least one item matches Boolean
+`every()` Checks whether all items match Boolean
+`reduce()` Combines items into one result Accumulator result
+`forEach()` Runs a function for every item `undefined`
+`includes()` Checks whether a value exists Boolean
+`indexOf()` Finds a value's index Index or `-1`
+`sort()` Sorts the array in place Same array
+`slice()` Copies a portion New array
+`splice()` Adds/removes items in place Removed items
+`concat()` Combines arrays New array
+`flat()` Flattens nested arrays New array
+`flatMap()` Maps and flattens one level New array
 
 ### `map()`: create a UI-friendly list
 
-``` js
+```js
 const productNames = products.map((product) => product.name);
 // ["Keyboard", "Mouse", "Monitor"]
 ```
@@ -2155,13 +2154,13 @@ a dropdown or React component.
 
 ### `filter()`: apply a condition
 
-``` js
+```js
 const availableProducts = products.filter((product) => product.inStock);
 ```
 
 ### `find()`: locate one record
 
-``` js
+```js
 const selectedProduct = products.find((product) => product.id === 2);
 ```
 
@@ -2170,17 +2169,17 @@ records.
 
 ### `some()` and `every()`
 
-``` js
+```js
 const hasOutOfStockProduct = products.some((product) => !product.inStock);
 const allProductsHavePrices = products.every((product) => product.price > 0);
 ```
 
 ### `reduce()`: calculate a cart total
 
-``` js
+```js
 const cart = [
   { name: "Keyboard", price: 2500, quantity: 1 },
-  { name: "Mouse", price: 800, quantity: 2 }
+  { name: "Mouse", price: 800, quantity: 2 },
 ];
 
 const total = cart.reduce((sum, item) => {
@@ -2195,7 +2194,7 @@ initial value (`0` here) makes the intended accumulator type explicit.
 
 ### `sort()`: sorting numbers correctly
 
-``` js
+```js
 const prices = [100, 5, 20];
 
 prices.sort((a, b) => a - b); // [5, 20, 100]
@@ -2206,7 +2205,7 @@ lexicographically. It also mutates the original array.
 
 To sort without mutating the original:
 
-``` js
+```js
 const sortedPrices = [...prices].sort((a, b) => a - b);
 ```
 
@@ -2215,7 +2214,7 @@ copy.
 
 ### `slice()` vs `splice()`
 
-``` js
+```js
 const items = ["A", "B", "C", "D"];
 
 const selected = items.slice(1, 3); // ["B", "C"]
@@ -2227,17 +2226,17 @@ const removed = items.splice(1, 2); // ["B", "C"]
 
 ### Common interview traps
 
--   `map()` returns a new array; `forEach()` does not return a useful
-    transformed array.
--   `filter()` returns all matching elements; `find()` returns only the
-    first.
--   `sort()` and `splice()` mutate the original array.
--   `slice()` does not mutate the original array.
--   `map()` and `filter()` are not automatically asynchronous. An async
-    callback gives an array of Promises; use `Promise.all()` when you
-    need to await all results.
+- `map()` returns a new array; `forEach()` does not return a useful
+  transformed array.
+- `filter()` returns all matching elements; `find()` returns only the
+  first.
+- `sort()` and `splice()` mutate the original array.
+- `slice()` does not mutate the original array.
+- `map()` and `filter()` are not automatically asynchronous. An async
+  callback gives an array of Promises; use `Promise.all()` when you
+  need to await all results.
 
-------------------------------------------------------------------------
+---
 
 ## 20. Object Manipulation
 
@@ -2246,11 +2245,11 @@ API responses, application state, configuration, and domain entities.
 
 ### Creating and accessing properties
 
-``` js
+```js
 const user = {
   id: 42,
   name: "Ayesha",
-  role: "admin"
+  role: "admin",
 };
 
 console.log(user.name);
@@ -2262,7 +2261,7 @@ for dynamic keys or keys that are not valid identifier names.
 
 ### Adding, updating, and deleting
 
-``` js
+```js
 user.email = "ayesha@example.com";
 user.role = "manager";
 delete user.email;
@@ -2270,7 +2269,7 @@ delete user.email;
 
 ### Checking properties
 
-``` js
+```js
 Object.hasOwn(user, "name"); // true
 ```
 
@@ -2279,55 +2278,59 @@ does not count inherited properties.
 
 ### Useful object methods
 
-  -----------------------------------------------------------------------
-  Method                              Purpose
-  ----------------------------------- -----------------------------------
-  `Object.keys(obj)`                  Returns own enumerable string keys
+---
 
-  `Object.values(obj)`                Returns own enumerable string
-                                      values
+Method Purpose
 
-  `Object.entries(obj)`               Returns `[key, value]` pairs
+---
 
-  `Object.fromEntries(entries)`       Builds an object from key-value
-                                      pairs
+`Object.keys(obj)` Returns own enumerable string keys
 
-  `Object.assign(target, source)`     Copies enumerable own properties
-                                      into target
+`Object.values(obj)` Returns own enumerable string
+values
 
-  `Object.hasOwn(obj, key)`           Checks for an own property
+`Object.entries(obj)` Returns `[key, value]` pairs
 
-  `Object.freeze(obj)`                Prevents adding/removing/changing
-                                      own properties
+`Object.fromEntries(entries)` Builds an object from key-value
+pairs
 
-  `Object.seal(obj)`                  Prevents adding/removing
-                                      properties; existing writable
-                                      values can change
-  -----------------------------------------------------------------------
+`Object.assign(target, source)` Copies enumerable own properties
+into target
+
+`Object.hasOwn(obj, key)` Checks for an own property
+
+`Object.freeze(obj)` Prevents adding/removing/changing
+own properties
+
+`Object.seal(obj)` Prevents adding/removing
+properties; existing writable
+values can change
+
+---
 
 ### Example: Transforming an API object
 
-``` js
+```js
 const settings = {
   theme: "dark",
   notifications: true,
-  language: "en"
+  language: "en",
 };
 
 const settingRows = Object.entries(settings).map(([key, value]) => ({
   setting: key,
-  value
+  value,
 }));
 ```
 
 ### Shallow copy vs deep copy
 
-``` js
+```js
 const original = {
   name: "Ayesha",
   address: {
-    city: "Noida"
-  }
+    city: "Noida",
+  },
 };
 
 const copy = { ...original };
@@ -2341,7 +2344,7 @@ references.
 For supported structured data, `structuredClone()` can create a deep
 copy:
 
-``` js
+```js
 const deepCopy = structuredClone(original);
 ```
 
@@ -2350,16 +2353,16 @@ It supports many built-in data types, but not every JavaScript value
 
 ### Interview points
 
--   Objects are reference types.
--   Assigning an object to another variable copies the reference, not
-    the object.
--   Spread and `Object.assign()` make shallow copies.
--   `Object.freeze()` is shallow; nested objects are not automatically
-    frozen.
--   `JSON.stringify()` and `JSON.parse()` are not universal deep-cloning
-    tools because they lose or alter some types and values.
+- Objects are reference types.
+- Assigning an object to another variable copies the reference, not
+  the object.
+- Spread and `Object.assign()` make shallow copies.
+- `Object.freeze()` is shallow; nested objects are not automatically
+  frozen.
+- `JSON.stringify()` and `JSON.parse()` are not universal deep-cloning
+  tools because they lose or alter some types and values.
 
-------------------------------------------------------------------------
+---
 
 ## 21. Destructuring
 
@@ -2373,11 +2376,11 @@ parameters, and React props.
 
 ### Object destructuring
 
-``` js
+```js
 const user = {
   id: 42,
   name: "Ayesha",
-  email: "ayesha@example.com"
+  email: "ayesha@example.com",
 };
 
 const { name, email } = user;
@@ -2385,14 +2388,14 @@ const { name, email } = user;
 
 ### Renaming variables
 
-``` js
+```js
 const { name: userName } = user;
 console.log(userName);
 ```
 
 ### Default values
 
-``` js
+```js
 const { role = "student" } = user;
 ```
 
@@ -2401,37 +2404,37 @@ The default is used when the property is `undefined`, not when it is
 
 ### Nested destructuring
 
-``` js
+```js
 const order = {
   id: 101,
   customer: {
     name: "Ayesha",
-    city: "Noida"
-  }
+    city: "Noida",
+  },
 };
 
 const {
-  customer: { name, city }
+  customer: { name, city },
 } = order;
 ```
 
 ### Array destructuring
 
-``` js
-const coordinates = [28.6139, 77.2090];
+```js
+const coordinates = [28.6139, 77.209];
 
 const [latitude, longitude] = coordinates;
 ```
 
 ### Skipping values
 
-``` js
+```js
 const [first, , third] = ["name", "email", "role"];
 ```
 
 ### Function parameter destructuring
 
-``` js
+```js
 function createProfile({ name, role = "student" }) {
   return { name, role };
 }
@@ -2444,13 +2447,13 @@ no argument causes an error unless you provide a default parameter.
 
 ### Interview points
 
--   Object destructuring matches property names.
--   Array destructuring matches positions.
--   Renaming uses `propertyName: newVariableName`.
--   Defaults apply when the extracted value is `undefined`.
--   Destructuring does not automatically deep-clone objects.
+- Object destructuring matches property names.
+- Array destructuring matches positions.
+- Renaming uses `propertyName: newVariableName`.
+- Defaults apply when the extracted value is `undefined`.
+- Destructuring does not automatically deep-clone objects.
 
-------------------------------------------------------------------------
+---
 
 ## 22. Spread and Rest Operators
 
@@ -2463,16 +2466,16 @@ object, or function call.
 
 **Copying and updating an object:**
 
-``` js
+```js
 const user = {
   id: 42,
   name: "Ayesha",
-  role: "student"
+  role: "student",
 };
 
 const updatedUser = {
   ...user,
-  role: "admin"
+  role: "admin",
 };
 ```
 
@@ -2480,7 +2483,7 @@ The later `role` property overwrites the earlier one.
 
 **Combining arrays:**
 
-``` js
+```js
 const frontend = ["React", "Next.js"];
 const backend = ["Node.js", "Express"];
 
@@ -2489,7 +2492,7 @@ const stack = [...frontend, ...backend];
 
 **Passing array values as function arguments:**
 
-``` js
+```js
 const scores = [78, 92, 85];
 
 console.log(Math.max(...scores)); // 92
@@ -2501,7 +2504,7 @@ Rest collects multiple values into an array or object.
 
 **Rest parameters:**
 
-``` js
+```js
 function calculateTotal(...prices) {
   return prices.reduce((total, price) => total + price, 0);
 }
@@ -2511,17 +2514,17 @@ calculateTotal(100, 200, 300); // 600
 
 **Rest in destructuring:**
 
-``` js
+```js
 const [first, ...remaining] = ["React", "Node.js", "PostgreSQL"];
 // first = "React"
 // remaining = ["Node.js", "PostgreSQL"]
 ```
 
-``` js
+```js
 const { password, ...publicUser } = {
   id: 42,
   name: "Ayesha",
-  password: "secret"
+  password: "secret",
 };
 ```
 
@@ -2531,13 +2534,13 @@ the first place.
 
 ### Interview points
 
--   Spread expands; rest collects.
--   Rest parameters must be the last parameter in a function definition.
--   Spread copies arrays/objects shallowly.
--   Object spread copies own enumerable properties.
--   Both use the same `...` syntax, but their role depends on context.
+- Spread expands; rest collects.
+- Rest parameters must be the last parameter in a function definition.
+- Spread copies arrays/objects shallowly.
+- Object spread copies own enumerable properties.
+- Both use the same `...` syntax, but their role depends on context.
 
-------------------------------------------------------------------------
+---
 
 ## 23. Modules
 
@@ -2555,7 +2558,7 @@ JavaScript's standard module system is **ES Modules (ESM)**.
 
 `userService.js`
 
-``` js
+```js
 export function getUser(userId) {
   return fetch(`/api/users/${userId}`);
 }
@@ -2565,7 +2568,7 @@ export const USER_ROLE = "admin";
 
 `dashboard.js`
 
-``` js
+```js
 import { getUser, USER_ROLE } from "./userService.js";
 ```
 
@@ -2576,7 +2579,7 @@ Named imports must use the exported names, unless you rename them with
 
 `formatDate.js`
 
-``` js
+```js
 export default function formatDate(date) {
   return new Intl.DateTimeFormat("en-IN").format(date);
 }
@@ -2584,7 +2587,7 @@ export default function formatDate(date) {
 
 `dashboard.js`
 
-``` js
+```js
 import formatDate from "./formatDate.js";
 ```
 
@@ -2592,7 +2595,7 @@ A module can have one default export and multiple named exports.
 
 ### Renaming imports
 
-``` js
+```js
 import { getUser as fetchUser } from "./userService.js";
 ```
 
@@ -2600,7 +2603,7 @@ import { getUser as fetchUser } from "./userService.js";
 
 Use `import()` to load a module when needed. It returns a Promise.
 
-``` js
+```js
 async function openReports() {
   const reportsModule = await import("./reports.js");
   reportsModule.loadReports();
@@ -2611,32 +2614,36 @@ This can support lazy loading and code splitting.
 
 ### ESM vs CommonJS
 
-  -----------------------------------------------------------------------
-  ES Modules                          CommonJS
-  ----------------------------------- -----------------------------------
-  `import` / `export`                 `require()` / `module.exports`
+---
 
-  Standard JavaScript module system   Traditional Node.js module system
+ES Modules CommonJS
 
-  Static imports are analyzed before  `require()` is a runtime function
-  execution                           call
+---
 
-  Supports top-level `await` in       Does not use ESM top-level `await`
-  modules                             in the same way
-  -----------------------------------------------------------------------
+`import` / `export` `require()` / `module.exports`
+
+Standard JavaScript module system Traditional Node.js module system
+
+Static imports are analyzed before `require()` is a runtime function
+execution call
+
+Supports top-level `await` in Does not use ESM top-level `await`
+modules in the same way
+
+---
 
 ### Important points
 
--   ESM modules have their own scope.
--   Modules are automatically in strict mode.
--   Imports are live bindings to exported values, not ordinary copied
-    values.
--   A module is generally evaluated once and cached by its module
-    identity.
--   Node.js supports ESM and CommonJS; project configuration and file
-    extensions affect how files are interpreted.
+- ESM modules have their own scope.
+- Modules are automatically in strict mode.
+- Imports are live bindings to exported values, not ordinary copied
+  values.
+- A module is generally evaluated once and cached by its module
+  identity.
+- Node.js supports ESM and CommonJS; project configuration and file
+  extensions affect how files are interpreted.
 
-------------------------------------------------------------------------
+---
 
 ## 24. ES6+ Features
 
@@ -2646,61 +2653,65 @@ versions.
 
 ### Important features
 
-  -----------------------------------------------------------------------
-  Feature                             Purpose
-  ----------------------------------- -----------------------------------
-  `let` and `const`                   Block-scoped variable declarations
+---
 
-  Arrow functions                     Shorter function syntax and lexical
-                                      `this`
+Feature Purpose
 
-  Template literals                   String interpolation and multiline
-                                      strings
+---
 
-  Destructuring                       Extract values from arrays and
-                                      objects
+`let` and `const` Block-scoped variable declarations
 
-  Spread/rest                         Expand or collect values
+Arrow functions Shorter function syntax and lexical
+`this`
 
-  Default parameters                  Provide defaults for
-                                      missing/undefined arguments
+Template literals String interpolation and multiline
+strings
 
-  Classes                             Cleaner syntax for
-                                      constructor/prototype-based objects
+Destructuring Extract values from arrays and
+objects
 
-  Modules                             Organize code using imports and
-                                      exports
+Spread/rest Expand or collect values
 
-  Promises                            Represent eventual asynchronous
-                                      results
+Default parameters Provide defaults for
+missing/undefined arguments
 
-  `Map` and `Set`                     Specialized key-value and
-                                      unique-value collections
+Classes Cleaner syntax for
+constructor/prototype-based objects
 
-  Optional chaining `?.`              Safely access a property in a
-                                      nullable chain
+Modules Organize code using imports and
+exports
 
-  Nullish coalescing `??`             Default only for `null` or
-                                      `undefined`
+Promises Represent eventual asynchronous
+results
 
-  `async/await`                       Write Promise-based code in a
-                                      sequential style
+`Map` and `Set` Specialized key-value and
+unique-value collections
 
-  `BigInt`                            Represent integers larger than
-                                      Number's safe integer range
+Optional chaining `?.` Safely access a property in a
+nullable chain
 
-  `Symbol`                            Create unique primitive values
+Nullish coalescing `??` Default only for `null` or
+`undefined`
 
-  `Object.entries()`                  Work with an object's key-value
-                                      pairs
+`async/await` Write Promise-based code in a
+sequential style
 
-  `Array.includes()`                  Check whether an array contains a
-                                      value
-  -----------------------------------------------------------------------
+`BigInt` Represent integers larger than
+Number's safe integer range
+
+`Symbol` Create unique primitive values
+
+`Object.entries()` Work with an object's key-value
+pairs
+
+`Array.includes()` Check whether an array contains a
+value
+
+---
 
 ### Optional chaining
 
-``` js
+```js
 const city = user?.address?.city;
 ```
 
@@ -2709,13 +2720,13 @@ If `user` or `address` is `null` or `undefined`, the expression returns
 
 ### Nullish coalescing vs OR
 
-``` js
+```js
 const pageSize = userInput ?? 20;
 ```
 
 `??` uses the default only when the left side is `null` or `undefined`.
 
-``` js
+```js
 const pageSize = userInput || 20;
 ```
 
@@ -2726,14 +2737,14 @@ Use `??` when `0` or an empty string can be valid values.
 
 ### Template literals
 
-``` js
+```js
 const customerName = "Ayesha";
 const message = `Welcome back, ${customerName}!`;
 ```
 
 ### Default parameters
 
-``` js
+```js
 function fetchOrders(status = "all") {
   return `/api/orders?status=${status}`;
 }
@@ -2746,7 +2757,7 @@ comfortable explaining block scope, arrow-function `this`,
 destructuring, spread/rest, optional chaining, nullish coalescing,
 modules, and Promises.
 
-------------------------------------------------------------------------
+---
 
 ## 25. Prototypes
 
@@ -2761,9 +2772,9 @@ it does not find the property, it looks up the prototype chain.
 
 ### Example
 
-``` js
+```js
 const user = {
-  name: "Ayesha"
+  name: "Ayesha",
 };
 
 console.log(user.toString());
@@ -2774,7 +2785,7 @@ the prototype chain.
 
 ### Inspecting prototypes
 
-``` js
+```js
 const user = { name: "Ayesha" };
 
 Object.getPrototypeOf(user);
@@ -2788,7 +2799,7 @@ inspection or changes are actually needed.
 
 ### Constructor functions and `.prototype`
 
-``` js
+```js
 function User(name) {
   this.name = name;
 }
@@ -2808,21 +2819,21 @@ prototype instead of each storing a separate method function.
 
 ### Important distinction
 
--   `User.prototype` is the object that instances created with
-    `new User()` inherit from.
--   `Object.getPrototypeOf(user1)` returns that instance's actual
-    prototype.
--   The `.prototype` property is generally present on ordinary
-    constructor functions, not on every function or arrow function.
+- `User.prototype` is the object that instances created with
+  `new User()` inherit from.
+- `Object.getPrototypeOf(user1)` returns that instance's actual
+  prototype.
+- The `.prototype` property is generally present on ordinary
+  constructor functions, not on every function or arrow function.
 
 ### Interview points
 
--   JavaScript uses prototype-based inheritance.
--   Property lookup follows the prototype chain.
--   Shared methods can live on a prototype.
--   An object's own properties can shadow inherited properties.
+- JavaScript uses prototype-based inheritance.
+- Property lookup follows the prototype chain.
+- Shared methods can live on a prototype.
+- An object's own properties can shadow inherited properties.
 
-------------------------------------------------------------------------
+---
 
 ## 26. Prototypal Inheritance
 
@@ -2833,11 +2844,11 @@ methods from another object through the prototype chain.
 
 ### Example: Shared employee behavior
 
-``` js
+```js
 const employeeMethods = {
   introduce() {
     return `${this.name} works in ${this.department}`;
-  }
+  },
 };
 
 const employee = Object.create(employeeMethods);
@@ -2853,7 +2864,7 @@ console.log(employee.introduce());
 
 ### Prototype chain
 
-``` text
+```text
 employee
    |
    v
@@ -2871,9 +2882,9 @@ The exact chain depends on how an object is created. For example,
 
 ### Property shadowing
 
-``` js
+```js
 const defaults = {
-  theme: "light"
+  theme: "light",
 };
 
 const userSettings = Object.create(defaults);
@@ -2886,12 +2897,12 @@ The own `theme` property shadows the inherited property.
 
 ### Why it matters
 
--   It is the foundation of JavaScript's object-oriented behavior.
--   It allows methods to be shared across instances.
--   It explains how built-in methods such as `toString()` are available.
--   JavaScript classes use prototypes under the hood.
+- It is the foundation of JavaScript's object-oriented behavior.
+- It allows methods to be shared across instances.
+- It explains how built-in methods such as `toString()` are available.
+- JavaScript classes use prototypes under the hood.
 
-------------------------------------------------------------------------
+---
 
 ## 27. Classes
 
@@ -2903,7 +2914,7 @@ system.
 
 ### Example: Order model
 
-``` js
+```js
 class Order {
   constructor(id, total) {
     this.id = id;
@@ -2919,15 +2930,15 @@ const order = new Order(101, 2500);
 console.log(order.getSummary());
 ```
 
--   `class` defines the class.
--   `constructor()` initializes each instance.
--   `new` creates an instance and calls the constructor.
--   `getSummary()` is placed on `Order.prototype`, so instances share
-    it.
+- `class` defines the class.
+- `constructor()` initializes each instance.
+- `new` creates an instance and calls the constructor.
+- `getSummary()` is placed on `Order.prototype`, so instances share
+  it.
 
 ### Inheritance with `extends`
 
-``` js
+```js
 class User {
   constructor(name) {
     this.name = name;
@@ -2957,7 +2968,7 @@ const admin = new Admin("Ayesha", ["users:delete"]);
 
 ### Getters and setters
 
-``` js
+```js
 class Product {
   constructor(price) {
     this._price = price;
@@ -2983,12 +2994,12 @@ console.log(product.price);
 
 ### Static methods
 
-``` js
+```js
 class Currency {
   static format(amount) {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
-      currency: "INR"
+      currency: "INR",
     }).format(amount);
   }
 }
@@ -3000,16 +3011,16 @@ A static method belongs to the class itself, not to its instances.
 
 ### Interview points
 
--   Classes are syntactic sugar over JavaScript's prototype-based
-    inheritance model.
--   Class bodies run in strict mode.
--   Class declarations are subject to a TDZ.
--   Instance methods are generally stored on the class prototype.
--   Static methods belong to the class.
--   `extends` establishes inheritance; `super()` calls the parent
-    constructor.
+- Classes are syntactic sugar over JavaScript's prototype-based
+  inheritance model.
+- Class bodies run in strict mode.
+- Class declarations are subject to a TDZ.
+- Instance methods are generally stored on the class prototype.
+- Static methods belong to the class.
+- `extends` establishes inheritance; `super()` calls the parent
+  constructor.
 
-------------------------------------------------------------------------
+---
 
 ## 28. `this` Keyword
 
@@ -3023,13 +3034,13 @@ its own `this`; it captures `this` from its surrounding lexical scope.
 
 ### 1. Object method call
 
-``` js
+```js
 const user = {
   name: "Ayesha",
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet(); // "Ayesha"
@@ -3039,7 +3050,7 @@ Here, `this` refers to the object before the dot: `user`.
 
 ### 2. Standalone function call
 
-``` js
+```js
 function showThis() {
   console.log(this);
 }
@@ -3053,7 +3064,7 @@ strict mode, so a plain function call there has `this === undefined`.
 
 ### 3. Arrow functions
 
-``` js
+```js
 const user = {
   name: "Ayesha",
 
@@ -3061,7 +3072,7 @@ const user = {
     setTimeout(() => {
       console.log(this.name);
     }, 500);
-  }
+  },
 };
 
 user.greetLater(); // "Ayesha"
@@ -3071,10 +3082,10 @@ The arrow function captures `this` from `greetLater()`.
 
 An arrow function does not get its `this` from the object that calls it:
 
-``` js
+```js
 const user = {
   name: "Ayesha",
-  greet: () => console.log(this.name)
+  greet: () => console.log(this.name),
 };
 
 user.greet(); // Not reliably "Ayesha"
@@ -3085,7 +3096,7 @@ Avoid arrow functions for object methods when you need the method's
 
 ### 4. `call()`, `apply()`, and `bind()`
 
-``` js
+```js
 function introduce(city, role) {
   return `${this.name} is a ${role} in ${city}`;
 }
@@ -3099,27 +3110,31 @@ const introduceAyesha = introduce.bind(user);
 introduceAyesha("Noida", "developer");
 ```
 
-  -----------------------------------------------------------------------
-  Method                              What it does
-  ----------------------------------- -----------------------------------
-  `call()`                            Calls immediately with a chosen
-                                      `this`; arguments are passed
-                                      separately
+---
 
-  `apply()`                           Calls immediately with a chosen
-                                      `this`; arguments are passed as an
-                                      array-like value
+Method What it does
 
-  `bind()`                            Returns a new function with `this`
-                                      bound
-  -----------------------------------------------------------------------
+---
+
+`call()` Calls immediately with a chosen
+`this`; arguments are passed
+separately
+
+`apply()` Calls immediately with a chosen
+`this`; arguments are passed as an
+array-like value
+
+`bind()` Returns a new function with `this`
+bound
+
+---
 
 `call()`, `apply()`, and `bind()` cannot change the `this` of an arrow
 function.
 
 ### 5. `this` in a class
 
-``` js
+```js
 class User {
   constructor(name) {
     this.name = name;
@@ -3144,7 +3159,7 @@ mode. - Arrow function → inherits lexical `this`. - `new Constructor()`
 → `this` refers to the new instance. - `call`, `apply`, `bind` → set
 `this` for ordinary functions.
 
-------------------------------------------------------------------------
+---
 
 ## 29. Map, Set, WeakMap, WeakSet
 
@@ -3155,7 +3170,7 @@ These are built-in collections with different rules for storing data.
 A `Map` stores key-value pairs. Unlike ordinary objects, its keys can be
 values of any type, including objects.
 
-``` js
+```js
 const userRoles = new Map();
 
 userRoles.set(101, "admin");
@@ -3178,11 +3193,11 @@ key types or frequent additions and removals.
 
 A `Set` stores unique values.
 
-``` js
+```js
 const selectedPermissions = new Set([
   "users:read",
   "users:write",
-  "users:read"
+  "users:read",
 ]);
 
 console.log(selectedPermissions.size); // 2
@@ -3197,7 +3212,7 @@ Useful methods: - `add(value)` - `has(value)` - `delete(value)` -
 
 A common use is removing duplicate primitive values:
 
-``` js
+```js
 const uniqueTags = [...new Set(["react", "node", "react"])];
 ```
 
@@ -3210,7 +3225,7 @@ A `WeakMap` stores key-value pairs where keys must be objects or
 non-registered symbols. Object keys are held weakly: the map does not
 keep an otherwise unreachable key object alive.
 
-``` js
+```js
 const privateMetadata = new WeakMap();
 
 function attachMetadata(user, metadata) {
@@ -3231,7 +3246,7 @@ metadata associated with object lifetimes.
 
 A `WeakSet` stores object references weakly.
 
-``` js
+```js
 const processedOrders = new WeakSet();
 
 const order = { id: 101 };
@@ -3247,28 +3262,32 @@ is in the set.
 
 ### Comparison
 
-  ------------------------------------------------------------------------------
-  Collection       Stores                        Iterable? Common use
-  ---------------- ----------------- --------------------- ---------------------
-  `Map`            Any key → value                     Yes Dynamic key-value
-                                                           data
+---
 
-  `Set`            Unique values                       Yes Uniqueness and
-                                                           membership checks
+Collection Stores Iterable? Common use
 
-  `WeakMap`        Object/eligible                      No Metadata tied to
-                   symbol keys →                           object lifetime
-                   values                                  
+---
 
-  `WeakSet`        Objects                              No Tracking object
-                                                           membership/lifetime
-  ------------------------------------------------------------------------------
+`Map` Any key → value Yes Dynamic key-value
+data
+
+`Set` Unique values Yes Uniqueness and
+membership checks
+
+`WeakMap` Object/eligible No Metadata tied to
+symbol keys → object lifetime
+values
+
+`WeakSet` Objects No Tracking object
+membership/lifetime
+
+---
 
 **Important:** Weak collections are not a general-purpose replacement
 for `Map` or `Set`. Their weak references and lack of iteration are
 deliberate design choices.
 
-------------------------------------------------------------------------
+---
 
 ## 30. Memory Management
 
@@ -3291,19 +3310,19 @@ code that retains unnecessary references.
 
 ### Stack and heap: a useful mental model
 
--   The **call stack** tracks function execution and local execution
-    state.
--   The **heap** is commonly used for objects and other dynamically
-    allocated data.
+- The **call stack** tracks function execution and local execution
+  state.
+- The **heap** is commonly used for objects and other dynamically
+  allocated data.
 
 This is a simplified model. The exact storage strategy is an
 implementation detail of the JavaScript engine.
 
 ### References matter
 
-``` js
+```js
 let user = {
-  name: "Ayesha"
+  name: "Ayesha",
 };
 
 let anotherReference = user;
@@ -3314,7 +3333,7 @@ user = null;
 The object is still reachable through `anotherReference`. Setting one
 variable to `null` does not guarantee that the object can be collected.
 
-``` js
+```js
 anotherReference = null;
 ```
 
@@ -3325,7 +3344,7 @@ garbage collection.
 
 **1. Unremoved event listeners**
 
-``` js
+```js
 function handleResize() {
   console.log(window.innerWidth);
 }
@@ -3338,7 +3357,7 @@ window.removeEventListener("resize", handleResize);
 
 **2. Timers that are never cleared**
 
-``` js
+```js
 const timerId = setInterval(() => {
   refreshDashboard();
 }, 5000);
@@ -3365,15 +3384,15 @@ JavaScript retains a reference to it.
 
 ### Practical habits
 
--   Remove event listeners when their work is finished.
--   Clear timers when components or features are disposed.
--   Avoid unnecessary global state.
--   Release references to large data when it is no longer needed.
--   Be careful with caches: give them sensible size or expiry policies.
--   Use browser or Node.js memory profiling tools to investigate real
-    memory growth.
+- Remove event listeners when their work is finished.
+- Clear timers when components or features are disposed.
+- Avoid unnecessary global state.
+- Release references to large data when it is no longer needed.
+- Be careful with caches: give them sensible size or expiry policies.
+- Use browser or Node.js memory profiling tools to investigate real
+  memory growth.
 
-------------------------------------------------------------------------
+---
 
 ## 31. Garbage Collection
 
@@ -3391,11 +3410,11 @@ An object can be collected when it is no longer reachable from the
 engine's roots, such as active execution contexts and relevant global
 references.
 
-``` js
+```js
 function createReport() {
   const report = {
     title: "Monthly Sales",
-    rows: new Array(1000).fill({ amount: 100 })
+    rows: new Array(1000).fill({ amount: 100 }),
   };
 
   return report;
@@ -3427,7 +3446,7 @@ removed.
 
 Circular references alone do not necessarily cause memory leaks.
 
-``` js
+```js
 let first = {};
 let second = {};
 
@@ -3455,93 +3474,113 @@ objects' lifetimes solely because of the metadata association.
 
 ### Interview points
 
--   JavaScript uses automatic garbage collection.
--   Reachability is more important than whether a variable is still
-    conceptually useful.
--   Mark-and-sweep is a key GC concept.
--   Circular references can be collected if they are unreachable.
--   Memory leaks often happen because unnecessary references remain.
--   Garbage collection timing is not deterministic from application
-    code.
+- JavaScript uses automatic garbage collection.
+- Reachability is more important than whether a variable is still
+  conceptually useful.
+- Mark-and-sweep is a key GC concept.
+- Circular references can be collected if they are unreachable.
+- Memory leaks often happen because unnecessary references remain.
+- Garbage collection timing is not deterministic from application
+  code.
 
-------------------------------------------------------------------------
+---
 
 # Interview Revision: Important Differences
 
 ## 1. Lexical Environment vs Execution Context
 
-  -----------------------------------------------------------------------
-  Lexical Environment                 Execution Context
-  ----------------------------------- -----------------------------------
-  Tracks identifier bindings and      Represents the environment in which
-  outer scope references              code executes
+---
 
-  Helps resolve variables             Tracks execution-related state,
-                                      including relevant `this`
+Lexical Environment Execution Context
 
-  Used to implement lexical scoping   Created for global code and
-  and closures                        function calls
-  -----------------------------------------------------------------------
+---
+
+Tracks identifier bindings and Represents the environment in which
+outer scope references code executes
+
+Helps resolve variables Tracks execution-related state,
+including relevant `this`
+
+Used to implement lexical scoping Created for global code and
+and closures function calls
+
+---
 
 ## 2. Call Stack vs Event Loop
 
-  -----------------------------------------------------------------------
-  Call Stack                          Event Loop
-  ----------------------------------- -----------------------------------
-  Tracks currently executing          Coordinates queued asynchronous
-  functions                           callbacks with execution
+---
 
-  Uses LIFO behavior                  Coordinates tasks and microtasks
+Call Stack Event Loop
 
-  A function call pushes a frame      Queued callbacks wait until the
-                                      stack can process them
-  -----------------------------------------------------------------------
+---
+
+Tracks currently executing Coordinates queued asynchronous
+functions callbacks with execution
+
+Uses LIFO behavior Coordinates tasks and microtasks
+
+A function call pushes a frame Queued callbacks wait until the
+stack can process them
+
+---
 
 ## 3. Callback vs Promise vs Async/Await
 
-  -----------------------------------------------------------------------
-  Callback                Promise                 Async/Await
-  ----------------------- ----------------------- -----------------------
-  Function passed to      Object representing a   Syntax for working with
-  another function        future result           Promises
+---
 
-  Can become deeply       Supports chaining and   Makes asynchronous flow
-  nested                  composition             easier to read
+Callback Promise Async/Await
 
-  Common in events and    Common in modern APIs   Common in application
-  older APIs                                      code
-  -----------------------------------------------------------------------
+---
+
+Function passed to Object representing a Syntax for working with
+another function future result Promises
+
+Can become deeply Supports chaining and Makes asynchronous flow
+nested composition easier to read
+
+Common in events and Common in modern APIs Common in application
+older APIs code
+
+---
 
 ## 4. `map()` vs `forEach()`
 
-  -----------------------------------------------------------------------
-  `map()`                             `forEach()`
-  ----------------------------------- -----------------------------------
-  Returns a new array                 Returns `undefined`
+---
 
-  Use to transform data               Use for side effects
+`map()` `forEach()`
 
-  Does not mutate the source by       Does not mutate the source by
-  itself                              itself, but callback can
-  -----------------------------------------------------------------------
+---
+
+Returns a new array Returns `undefined`
+
+Use to transform data Use for side effects
+
+Does not mutate the source by Does not mutate the source by
+itself itself, but callback can
+
+---
 
 ## 5. `find()` vs `filter()`
 
-  `find()`                          `filter()`
-  --------------------------------- ------------------------------------
-  Returns first matching element    Returns all matching elements
-  Returns `undefined` if no match   Returns an empty array if no match
+`find()` `filter()`
+
+---
+
+Returns first matching element Returns all matching elements
+Returns `undefined` if no match Returns an empty array if no match
 
 ## 6. `slice()` vs `splice()`
 
-  `slice()`                             `splice()`
-  ------------------------------------- --------------------------------
-  Returns a shallow copy of a portion   Adds/removes/replaces elements
-  Does not mutate original array        Mutates original array
+`slice()` `splice()`
+
+---
+
+Returns a shallow copy of a portion Adds/removes/replaces elements
+Does not mutate original array Mutates original array
 
 ## 7. `null` vs `undefined` in defaults
 
-``` js
+```js
 const value = null;
 
 value || "default"; // "default"
@@ -3558,50 +3597,57 @@ fallback.
 
 ## 8. Shallow Copy vs Deep Copy
 
-  -----------------------------------------------------------------------
-  Shallow copy                        Deep copy
-  ----------------------------------- -----------------------------------
-  Copies only the top-level structure Copies nested structures too
+---
 
-  Nested objects may remain shared    Nested data is independently copied
+Shallow copy Deep copy
 
-  `{ ...obj }`, `Object.assign()`     `structuredClone()` for supported
-                                      values
-  -----------------------------------------------------------------------
+---
+
+Copies only the top-level structure Copies nested structures too
+
+Nested objects may remain shared Nested data is independently copied
+
+`{ ...obj }`, `Object.assign()` `structuredClone()` for supported
+values
+
+---
 
 ## 9. `==` vs `===`
 
--   `==` allows type coercion before comparison.
--   `===` compares without type coercion.
--   Prefer `===` in most application code to avoid surprising
-    conversions.
+- `==` allows type coercion before comparison.
+- `===` compares without type coercion.
+- Prefer `===` in most application code to avoid surprising
+  conversions.
 
-``` js
-5 == "5";  // true
+```js
+5 == "5"; // true
 5 === "5"; // false
 ```
 
 ## 10. `Map` vs Object
 
-  -----------------------------------------------------------------------
-  Map                                 Object
-  ----------------------------------- -----------------------------------
-  Keys can be any value               Property keys are strings or
-                                      symbols
+---
 
-  Has `size`                          No built-in `size` property
+Map Object
 
-  Directly iterable                   Use methods such as
-                                      `Object.entries()`
+---
 
-  Useful for dynamic key-value        Useful for structured
-  collections                         records/entities
-  -----------------------------------------------------------------------
+Keys can be any value Property keys are strings or
+symbols
 
-------------------------------------------------------------------------
+Has `size` No built-in `size` property
+
+Directly iterable Use methods such as
+`Object.entries()`
+
+Useful for dynamic key-value Useful for structured
+collections records/entities
+
+---
+
+---
 
 # Interview Questions to Practise
-
 
 1.  What is a lexical environment, and how does the scope chain work?
 2.  What is an execution context? When is a function execution context
@@ -3638,34 +3684,508 @@ fallback.
 29. How does mark-and-sweep garbage collection work?
 30. What causes memory leaks in frontend and Node.js applications?
 
-------------------------------------------------------------------------
+---
 
-# Final Revision Checklist
+# Updated Final Revision Checklist
 
--   [ ] Explain lexical environments and scope chains.
--   [ ] Explain execution contexts and the creation/execution phases.
--   [ ] Trace function calls using the call stack.
--   [ ] Predict event-loop output involving synchronous code, Promises,
-    and timers.
--   [ ] Explain callbacks and callback hell.
--   [ ] Create and consume Promises.
--   [ ] Use `Promise.all()`, `allSettled()`, `race()`, and `any()`.
--   [ ] Write async functions and handle errors.
--   [ ] Choose the correct array method for a task.
--   [ ] Explain mutation vs non-mutation in array methods.
--   [ ] Manipulate objects and create shallow/deep copies.
--   [ ] Use destructuring and default values.
--   [ ] Explain spread vs rest.
--   [ ] Create and import ES modules.
--   [ ] Explain important ES6+ features.
--   [ ] Explain prototypes and the prototype chain.
--   [ ] Use classes, constructors, inheritance, and `super()`.
--   [ ] Explain `this` in methods, normal functions, arrow functions,
-    and constructors.
--   [ ] Choose between Map, Set, WeakMap, and WeakSet.
--   [ ] Explain reachability, memory leaks, and garbage collection.
+Below is the checklist that covers **every topic and interview question** in the notes.
 
-**Study tip:** Do not just memorize definitions. For interview
-preparation, practise tracing code output, explaining why a particular
-method is appropriate, and describing how the concept appears in a real
-application.
+---
+
+## Variables & Data Types
+
+- Explain `let`, `const`, and `var` — differences in reassignment, redeclaration, scope, and initialization.
+
+- Explain why `const` prevents reassignment but not mutation of objects/arrays.
+
+- Explain hoisting and the Temporal Dead Zone (TDZ) for `var`, `let`, and `const`.
+
+- List all 7 primitive types and the Object (non-primitive) category.
+
+- Explain dynamic typing with an example.
+
+- Differentiate `undefined` vs `null`.
+
+- Explain `BigInt` and when to use it; explain why you shouldn't mix `BigInt` and `number`.
+
+- Explain `Symbol()` uniqueness.
+
+- Explain `typeof` results for all types, including the `typeof null === "object"` quirk.
+
+- Explain how to check for arrays (`Array.isArray()`).
+
+- Explain why `typeof function` returns `"function"`.
+
+## Primitive vs Reference Types
+
+- Explain copy-by-value for primitives vs copy-by-reference for objects/arrays.
+
+- Demonstrate how assigning an object to another variable shares the reference.
+
+- Explain shallow copy vs deep copy with spread, `Object.assign()`, and `structuredClone()`.
+
+- Explain why nested objects remain shared in a shallow copy.
+
+- Explain immutable state updates in React and why they matter.
+
+## Type Coercion & Truthiness
+
+- Explain implicit vs explicit type coercion.
+
+- Predict output of `"5" + 10`, `"100" - 50`, `true + 1`.
+
+- Explain `Number()`, `String()`, `Boolean()`, `parseInt()`, `parseFloat()`.
+
+- Explain `NaN` and how it arises.
+
+- List all 8 falsy values.
+
+- Explain why `"false"`, `"0"`, `[]`, and `{}` are truthy.
+
+- Explain the API `"false"` string trap and how to fix it.
+
+- Explain how to check for an empty array correctly.
+
+- Differentiate `==` vs `===` with examples.
+
+## Operators
+
+- List arithmetic operators and explain `%` and `**`.
+
+- Explain prefix vs postfix `++`/`--`.
+
+- List assignment operators (`+=`, `-=`, etc.).
+
+- List comparison operators and explain loose vs strict.
+
+- Explain logical operators `&&`, `||`, `!`.
+
+- Explain short-circuit evaluation and what `&&`/`||` actually return.
+
+- Differentiate `||` vs `??` (nullish coalescing) with falsy-value examples.
+
+-- Explain the ternary operator and when to avoid it.
+
+## Conditionals
+
+- Explain `if`, `if...else`, `if...else if...else`.
+
+- Explain nested `if` and why to avoid deep nesting.
+
+- Explain `switch`, `case`, `break`, `default`, and fall-through.
+
+- Compare `if...else` vs `switch` for appropriate use cases.
+
+## Loops
+
+- Explain `for`, `while`, `do...while` and their differences.
+
+- Explain `for...of` vs `for...in` and when to use each.
+
+- Explain `break` vs `continue`.
+
+- Explain risks of infinite loops and how to avoid them.
+
+- Trace loop output for counter, continue, and break examples.
+
+## Functions
+
+- Explain function declaration vs function expression.
+
+- Differentiate parameters vs arguments.
+
+- Explain `return` vs `console.log()`.
+
+- Explain default parameters and when defaults apply (`undefined` only).
+
+- Explain callback functions and how to pass them (without invoking).
+
+- Explain callback hell and how Promises/async-await improve it.
+
+- Explain synchronous vs asynchronous callbacks (`map`/`forEach` are synchronous).
+
+## Arrow Functions
+
+- Explain arrow function syntax, implicit return, and returning object literals.
+
+- Explain lexical `this` in arrow functions vs dynamic `this` in normal functions.
+
+- Explain why arrow functions can't be constructors (`new`).
+
+- Explain arrow functions lack their own `arguments`.
+
+- Explain when to use arrow vs normal functions (callbacks vs object methods).
+
+## Scope & Closures
+
+- Explain global, function, block, and module scope.
+
+- Explain lexical scope and the scope chain.
+
+- Explain closures with the counter example and why they work.
+
+- List closure use cases: data privacy, factories, callbacks, memoization.
+
+- Explain why outer functions cannot access inner function variables.
+
+## Lexical Environment & Execution Context
+
+- Define lexical environment (Environment Record + Outer Environment Reference).
+
+- Explain the scope chain resolution process and `ReferenceError`.
+
+- Define execution context and its types (Global, Function, Eval).
+
+- Explain creation phase vs execution phase.
+
+- Explain how `var`, `let`, `const`, and function declarations are handled in the creation phase.
+
+- Differentiate lexical environment vs execution context.
+
+## Call Stack & Event Loop
+
+- Explain LIFO behavior of the call stack with push/pop tracing.
+
+- Explain stack overflow from unbounded recursion.
+
+- Explain why a blocked call stack freezes the main thread.
+
+- Explain the event loop components: call stack, Web APIs, task queue, microtask queue.
+
+- Predict output ordering of sync code, `setTimeout`, and Promises.
+
+- Explain why microtasks run before the next macrotask.
+
+- Explain that `setTimeout(fn, 0)` is not immediate.
+
+List microtask sources (Promise reactions, `queueMicrotask`, `await` continuations).
+
+- Explain browser vs Node.js event loop differences.
+
+## Promises & Async/Await
+
+- Explain the three Promise states and that a Promise settles only once.
+
+- Explain `then`, `catch`, `finally` and chaining.
+
+- Explain how returning a value from `then` passes to the next `then`.
+
+- Explain how throwing inside `then` rejects the returned Promise.
+
+- Explain `Promise.all`, `allSettled`, `race`, `any` and their differences.
+
+- Explain `Promise.all` rejection behavior and lack of automatic cancellation.
+
+- Explain that `fetch()` does not reject on HTTP 404/500 — check `response.ok`.
+
+- Explain `async` functions always return a Promise.
+
+- Explain that `await` pauses the async function, not the whole thread.
+
+- Explain top-level `await` in modules.
+
+- Differentiate sequential vs concurrent `await` and when to use `Promise.all`.
+
+- Explain `try/catch` with `await` and why un-awaited Promises escape `try/catch`.
+
+## Error Handling
+
+- Explain `try`, `catch`, `finally`.
+
+- Explain throwing custom errors and custom error classes (`extends Error`).
+
+- Explain synchronous vs asynchronous error handling.
+
+- Explain why not to swallow errors silently.
+
+- Explain safe user-facing messages vs internal logs (no sensitive data).
+
+## Array Methods
+
+- Explain `map`, `filter`, `find`, `findIndex`, `some`, `every`, `reduce`, `forEach`.
+
+- Explain `includes`, `indexOf`, `sort`, `slice`, `splice`, `concat`, `flat`, `flatMap`.
+
+- Explain which methods mutate (`sort`, `splice`) and which don't (`slice`, `map`, `filter`).
+
+- Explain `map` vs `forEach` return values.
+
+- Explain `find` vs `filter` return values.
+
+- Explain `reduce` with an initial value and accumulator.
+
+- Explain `sort` without a comparator (string coercion) and `toSorted()`.
+
+- Explain async callbacks in `map` producing an array of Promises and using `Promise.all`.
+
+## Objects & Destructuring
+
+- Explain dot vs bracket notation.
+
+- Explain adding, updating, and deleting properties.
+
+- Explain `Object.hasOwn()` vs inherited properties.
+
+- Explain `Object.keys`, `values`, `entries`, `fromEntries`, `assign`, `freeze`, `seal`.
+
+- Explain shallow vs deep copy and `structuredClone` limitations.
+
+- Explain why `JSON.parse(JSON.stringify())` is not a universal deep clone.
+
+- Explain object destructuring, renaming, defaults (only for `undefined`), nested destructuring.
+
+- Explain array destructuring, skipping values, and parameter destructuring.
+
+- Explain that destructuring does not deep-clone.
+
+## Spread & Rest
+
+- Explain spread for arrays, objects, and function calls.
+
+- Explain rest parameters (must be last) and rest in destructuring.
+
+- Explain property overwrite order in object spread.
+
+- Explain that spread creates shallow copies.
+
+- Explain the `{ password, ...publicUser }` pattern and its security caveat.
+
+## Modules
+
+- Explain named exports/imports and renaming with `as`.
+
+- Explain default export (one per module) vs named exports.
+
+- Explain dynamic `import()` and lazy loading/code splitting.
+
+- Compare ESM vs CommonJS (`import/export` vs `require/module.exports`).
+
+- Explain that modules have their own scope, strict mode, live bindings, and caching.
+
+## ES6+ Features
+
+- List and explain key ES6+ features (let/const, arrow functions, template literals, destructuring, spread/rest, default params, classes, modules, Promises, Map/Set, optional chaining, nullish coalescing, async/await, BigInt, Symbol, `Object.entries`, `Array.includes`).
+
+- Explain optional chaining `?.` and its short-circuit behavior.
+
+- Explain `??` vs `||` when `0` or `""` are valid values.
+
+- Explain template literals and interpolation.
+
+## Prototypes & Inheritance
+
+- Explain prototype-based inheritance and the prototype chain.
+
+- Explain property lookup (own → prototype → … → `null`).
+
+- Explain `Object.getPrototypeOf`, `Object.setPrototypeOf`, and avoiding `__proto__`.
+
+- Explain constructor functions and `.prototype` sharing methods.
+
+- Differentiate `User.prototype` vs `Object.getPrototypeOf(instance)`.
+
+- Explain `Object.create()` and property shadowing.
+
+- Explain `Object.create(null)` (no prototype).
+
+## Classes
+
+- Explain `class`, `constructor`, `new`, and instance methods on the prototype.
+
+- Explain `extends`, `super()`, and the rule that `super()` must precede `this` in derived constructors.
+
+- Explain getters/setters and validation in setters.
+
+- Explain static methods (belong to class, not instances).
+
+- Explain that classes are syntactic sugar over prototypes, run in strict mode, and are subject to TDZ.
+
+## `this` Keyword
+
+- Explain `this` in object method calls (`obj.method()` → `obj`).
+
+- Explain `this` in standalone function calls (strict → `undefined`, non-strict → global).
+
+- Explain lexical `this` in arrow functions.
+
+- Explain why arrow functions are bad for object methods.
+
+- Explain `this` in constructors (`new` → new instance).
+
+- Explain `call`, `apply`, `bind` and their differences.
+
+- Explain that `call`/`apply`/`bind` cannot change arrow function `this`.
+
+## Map, Set, WeakMap, WeakSet
+
+- Explain `Map` (any key type, `size`, iterable) and its methods.
+
+- Explain `Set` (unique values) and deduplication with `[...new Set()]`.
+
+- Explain `WeakMap` (object/eligible symbol keys, not iterable, no `size`, weak references).
+
+- Explain `WeakSet` (object values, not iterable, no `size`).
+
+- Explain why weak collections are not general-purpose replacements.
+
+- Compare `Map` vs Object for key types, `size`, and iteration.
+
+## Memory Management & Garbage Collection
+
+- Explain the allocation → use → release lifecycle.
+
+- Explain stack vs heap (as a mental model).
+
+- Explain reachability and why `null`-ing one reference may not free an object.
+
+- List common memory leak sources (event listeners, timers, globals, closures, detached DOM).
+
+- Explain mark-and-sweep garbage collection.
+
+- Explain that circular references can be collected if unreachable.
+
+- Explain why GC timing is non-deterministic.
+
+- Explain how `WeakMap` avoids extending object lifetimes.
+
+- List practical habits to avoid leaks.
+
+## Key Differences (Interview Comparisons)
+
+- Lexical Environment vs Execution Context.
+
+- Call Stack vs Event Loop.
+
+- Callback vs Promise vs Async/Await.
+
+- `map()` vs `forEach()`.
+
+- `find()` vs `filter()`.
+
+- `slice()` vs `splice()`.
+
+- `null` vs `undefined` in defaults (`||` vs `??`).
+
+- Shallow Copy vs Deep Copy.
+
+- `==` vs `===`.
+
+- `Map` vs Object.
+
+- `let` vs `const` vs `var`.
+
+- `undefined` vs `null`.
+
+- Primitive vs Reference types.
+
+- Function declaration vs Function expression vs Arrow function.
+
+- `for...of` vs `for...in`.
+
+- `Promise.all` vs `allSettled` vs `race` vs `any`.
+
+- ESM vs CommonJS.
+
+- `call()` vs `apply()` vs `bind()`.
+
+- Normal function `this` vs arrow function `this`.
+
+- Prototype vs Class.
+
+## Output Prediction Practice
+
+- `typeof null`, `typeof []`, `Array.isArray([])`.
+
+- `"5" + 2`, `"5" - 2`, `0 == false`, `0 === false`.
+
+- `Boolean("false")`, `Boolean([])`, `Boolean({})`.
+
+- Object reference mutation (`const a = {count:1}; const b = a; b.count = 2`).
+
+- `a++` / `++a` sequences.
+
+- `0 || "Guest"`, `0 ?? 10`.
+
+- Ternary with `role === "admin"`.
+
+- Loop with `continue`.
+
+- Arrow function implicit return.
+
+- Closure counter double-call.
+
+- Event loop: sync + `setTimeout` + Promise ordering (`A D C B`).
+
+- `Promise.all` with mixed resolve/reject.
+
+- `fetch` 404 not rejecting (conceptual).
+
+- `this` in method vs arrow method.
+
+- Prototype chain lookup (`user.toString()`).
+
+## Practical / Applied Scenarios
+
+- Trace a cart total calculation with `for...of` and `reduce`.
+
+- Filter in-stock products and map to UI-friendly names.
+
+- Find a product by ID vs filter all matching.
+
+- Sort prices numerically without mutating the original.
+
+- Build a settings list with `Object.entries().map()`.
+
+- Create a public user object excluding `password` with rest.
+
+- Load dashboard data concurrently with `Promise.all`.
+
+- Handle API errors with `try/catch/finally` and `response.ok`.
+
+- Update React state immutably with spread.
+
+- Create a private counter with a closure.
+
+- Attach metadata to an object with `WeakMap`.
+
+- Deduplicate tags with `Set`.
+
+- Use `Map` for dynamic key-value data.
+
+- Implement a class hierarchy with `extends`/`super`.
+
+- Explain `this` binding in a `setTimeout` callback with arrow vs normal function.
+
+- Demonstrate shallow copy pitfall with nested `address`.
+
+- Demonstrate deep copy with `structuredClone`.
+
+## Final Conceptual Checks
+
+- Explain why `"false"` is truthy and how it causes bugs with API data.
+
+- Explain why `[]` is truthy and how to check emptiness correctly.
+
+- Explain why `typeof null` is `"object"` (historical quirk).
+
+- Explain why `const` doesn't make objects immutable.
+
+- Explain why `await` doesn't block the main thread.
+
+- Explain why `setTimeout(fn, 0)` isn't immediate.
+
+- Explain why microtasks can starve macrotasks.
+
+- Explain why un-awaited Promises escape `try/catch`.
+
+- Explain why `sort()` mutates and `slice()` doesn't.
+
+- Explain why classes are "syntactic sugar" over prototypes.
+
+- Explain why arrow functions can't be used as constructors.
+
+- Explain why `bind()` returns a new function while `call()`/`apply()` invoke immediately.
+
+- Explain why weak collections are non-iterable and have no `size`.
+
+- Explain why circular references don't inherently leak memory.
