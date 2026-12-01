@@ -1,7 +1,4 @@
 # SOLID Principles in Software Engineering
-## Complete Notes with Node.js, Express.js & JavaScript Examples
-
----
 
 ## 1. Introduction to SOLID Principles
 
